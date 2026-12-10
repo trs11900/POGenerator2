@@ -1,0 +1,2 @@
+# PO Generator
+Upload the files to the root of a private GitHub repository, including .github/workflows/build.yml. In Actions run Build Windows EXE. Download POGenerator-Windows from Artifacts and extract all files. Run POGenerator.exe. Keep data next to the executable. The SQLite database is created on first use; back it up. Independent copies have independent counters. Do not upload actual supplier data or the database to GitHub.
