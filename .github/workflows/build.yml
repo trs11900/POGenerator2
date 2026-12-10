@@ -1,0 +1,40 @@
+
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install openpyxl pyinstaller
+
+      - name: Build executable
+        run: |
+          pyinstaller --onefile --windowed --name POGenerator POGenerator.py
+
+      - name: Copy supplier database
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/data
+          Copy-Item data/Supplier_Master.xlsx dist/data/
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: POGenerator-Windows
+          path: dist/
